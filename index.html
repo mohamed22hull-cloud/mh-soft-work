@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MH Soft Work | Digital Shield</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <meta name="description" content="MH Soft Work provides phone software support, device recovery guidance, phone security assistance, data services, professional website development and online registration systems.">
+
+  <style>
+    :root {
+      --blue: #102f50;
+      --blue-dark: #091d33;
+      --gold: #d6a84f;
+      --light: #f4f7fb;
+      --white: #ffffff;
+      --text: #263445;
+      --muted: #68788b;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--white);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    header {
+      background: var(--blue-dark);
+      color: white;
+      padding: 18px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .logo {
+      font-size: 21px;
+      font-weight: bold;
+      color: white;
+    }
+
+    .logo span {
+      color: var(--gold);
+    }
+
+    nav {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: white;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      color: var(--gold);
+    }
+
+    .hero {
+      background: linear-gradient(120deg, #091d33, #16466d);
+      color: white;
+      padding: 100px 7%;
+      text-align: center;
+    }
+
+    .hero-label {
+      color: var(--gold);
+      font-weight: bold;
+      letter-spacing: 2px;
+      font-size: 13px;
+    }
+
+    .hero h1 {
+      font-size: clamp(35px, 6vw, 58px);
+      line-height: 1.15;
+      margin: 20px auto;
+      max-width: 850px;
+    }
+
+    .hero p {
+      max-width: 700px;
+      margin: 0 auto 30px;
+      color: #e0e9f2;
+      font-size: 17px;
+    }
+
+    .button {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--blue-dark);
+      padding: 13px 25px;
+      border-radius: 5px;
+      font-weight: bold;
+      margin: 5px;
+    }
+
+    .button:hover {
+      background: #edc66e;
+    }
+
+    .button-outline {
+      background: transparent;
+      border: 1px solid white;
+      color: white;
+    }
+
+    section {
+      padding: 75px 7%;
+    }
+
+    .section-heading {
+      text-align: center;
+      max-width: 750px;
+      margin: 0 auto 40px;
+    }
+
+    .section-heading h2 {
+      color: var(--blue);
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+    }
+
+    .about {
+      background: var(--light);
+    }
+
+    .about-content {
+      max-width: 900px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: white;
+      padding: 28px;
+      border-radius: 9px;
+      border: 1px solid #e4eaf0;
+      box-shadow: 0 5px 18px rgba(0,0,0,0.04);
+    }
+
+    .card .symbol {
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      color: var(--blue);
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .why-choose {
+      background: var(--white);
+    }
+
+    .why-card {
+      background: var(--light);
+      padding: 26px;
+      border-radius: 9px;
+      border: 1px solid #e4eaf0;
+    }
+
+    .why-card h3 {
+      color: var(--blue);
+      margin-bottom: 10px;
+    }
+
+    .why-card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .shield {
+      background: var(--blue);
+      color: white;
+      text-align: center;
+    }
+
+    .shield h2 {
+      color: white;
+    }
+
+    .shield p {
+      color: #e0e9f2;
+      max-width: 750px;
+      margin: 0 auto 25px;
+    }
+
+    .contact {
+      background: var(--light);
+    }
+
+    .contact-details {
+      max-width: 650px;
+      margin: auto;
+      text-align: center;
+      background: white;
+      padding: 30px;
+      border-radius: 9px;
+    }
+
+    .contact-details p {
+      margin: 12px 0;
+    }
+
+    .contact-details a {
+      color: var(--blue);
+      font-weight: bold;
+    }
+
+    /* Professional footer */
+    footer {
+      background: var(--blue-dark);
+      color: white;
+      padding: 48px 7% 22px;
+      font-size: 14px;
+    }
+
+    .footer-content {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 35px;
+      align-items: start;
+    }
+
+    .footer-brand h2 {
+      color: white;
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .footer-brand h2 span,
+    .footer-slogan {
+      color: var(--gold);
+    }
+
+    .footer-brand p {
+      color: #d5dfeb;
+      max-width: 520px;
+    }
+
+    .footer-contact h3 {
+      color: white;
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .footer-contact p {
+      color: #d5dfeb;
+      margin: 5px 0;
+      overflow-wrap: anywhere;
+    }
+
+    .footer-contact a {
+      color: var(--gold);
+    }
+
+    .footer-bottom {
+      max-width: 1100px;
+      margin: 30px auto 0;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.18);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .footer-bottom p {
+      margin: 0;
+    }
+
+    @media (max-width: 650px) {
+      header {
+        justify-content: center;
+        text-align: center;
+      }
+
+      nav {
+        justify-content: center;
+        gap: 14px;
+      }
+
+      .hero {
+        padding: 75px 6%;
+      }
+
+      section {
+        padding: 55px 6%;
+      }
+
+      .footer-content {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        text-align: center;
+      }
+
+      .footer-brand p {
+        margin: auto;
+      }
+
+      .footer-bottom {
+        justify-content: center;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <a href="#" class="logo">MH <span>SOFT WORK</span></a>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#digital-shield">Digital Shield</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="hero" id="home">
+      <div class="hero-label">TECHNOLOGY • SECURITY • SUPPORT</div>
+
+      <h1>Technology Solutions for a Safer Digital World</h1>
+
+      <p>
+        MH Soft Work provides phone software support, device recovery guidance, security assistance, data services, professional website development, online registration systems and practical technology solutions.
+      </p>
+
+      <a href="#services" class="button">Explore Our Services</a>
+      <a href="#contact" class="button button-outline">Contact Us</a>
+    </section>
+
+    <section class="about" id="about">
+      <div class="section-heading">
+        <h2>About MH Soft Work</h2>
+        <p>Technology made more accessible, useful and secure.</p>
+      </div>
+
+      <div class="about-content">
+        <p>
+          MH Soft Work is a technology service business helping
+          individuals, families, businesses and organisations with
+          practical technology solutions. Our services include phone
+          software support, device recovery guidance, phone security,
+          data backup and transfer, website design and development,
+          online registration systems and administrative dashboards.
+          We work directly with customers to understand their needs
+          and provide useful, reliable technology assistance.
+        </p>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="section-heading">
+        <h2>Our Services</h2>
+        <p>Explore the technology services and practical support offered by MH Soft Work.</p>
+      </div>
+
+      <div class="cards">
+
+        <div class="card">
+          <div class="symbol">📱</div>
+          <h3>Phone Recovery</h3>
+          <p>
+            Guidance for recovering lost phones and using
+            official device recovery services.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="symbol">🛡️</div>
+          <h3>Phone Security</h3>
+          <p>
+            Help checking device security, suspicious applications,
+            unwanted connections and signs of unauthorised screen mirroring.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="symbol">🔧</div>
+          <h3>Phone Troubleshooting</h3>
+          <p>
+            Practical assistance with common phone and
+            technology problems.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="symbol">💾</div>
+          <h3>Backup & Data Transfer</h3>
+          <p>
+            Assistance with backing up personal information
+            and transferring data between devices.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="symbol">🖥️</div>
+          <h3>Authorized Screen Mirroring</h3>
+          <p>
+            Screen sharing and remote technical assistance
+            with the device owner's permission.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="symbol">📚</div>
+          <h3>Technology Tutorials</h3>
+          <p>
+            Simple guides and technology education to help
+            people use their devices confidently.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="symbol">🌐</div>
+          <h3>Website Design & Development</h3>
+          <p>
+            Professional websites for businesses, NGOs, schools, churches
+            and other organisations, including online registration systems
+            and administrative dashboards.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="symbol">⚙️</div>
+          <h3>Phone Flashing & Software Repair</h3>
+          <p>
+            Help with supported phone software problems, official
+            firmware updates and reinstallations. Service is provided
+            only with the owner's permission.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="symbol">🔐</div>
+          <h3>Google Account & FRP Recovery</h3>
+          <p>
+            Assistance for owners recovering their Google accounts
+            or regaining access to their devices through official,
+            authorised recovery procedures.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="why-choose" id="why-choose">
+      <div class="section-heading">
+        <h2>Why Choose MH Soft Work?</h2>
+        <p>Practical support and digital solutions focused on your needs.</p>
+      </div>
+
+      <div class="cards">
+        <div class="why-card">
+          <h3>Practical Technology Solutions</h3>
+          <p>We help with everyday phone, device and technology needs using clear, practical guidance.</p>
+        </div>
+
+        <div class="why-card">
+          <h3>Direct Customer Support</h3>
+          <p>We work directly with customers to understand their needs and discuss suitable ways to help.</p>
+        </div>
+
+        <div class="why-card">
+          <h3>Privacy and Security</h3>
+          <p>We respect device ownership, personal information and permission when providing technology assistance.</p>
+        </div>
+
+        <div class="why-card">
+          <h3>Solutions for People and Organisations</h3>
+          <p>We support individuals, families, businesses and organisations with device services, websites and digital systems.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="shield" id="digital-shield">
+      <div class="section-heading">
+        <h2>Introducing Digital Shield</h2>
+        <p>
+          A family-focused digital safety project being developed by MH Soft Work.
+        </p>
+      </div>
+
+      <p>
+        Digital Shield is being developed to help parents and
+        children manage digital safety through separate accounts,
+        family connections, safety alerts and activity reports.
+      </p>
+
+      <p>
+        Our goal is to support responsible technology use while
+        respecting privacy, consent and device security.
+      </p>
+
+      <a href="#contact" class="button">Contact Us About Digital Shield</a>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="section-heading">
+        <h2>Contact MH Soft Work</h2>
+        <p>Need help with a phone or technology service? Get in touch.</p>
+      </div>
+
+      <div class="contact-details">
+        <p>For service information, availability or to arrange an in-person visit, contact MH Soft Work directly.</p>
+        <p><strong>Phone:</strong> 079719731</p>
+
+        <p>
+          <strong>WhatsApp:</strong>
+          <a href="https://wa.me/23279719731" target="_blank" rel="noopener">
+            +232 79 719 731
+          </a>
+        </p>
+
+        <p>
+          <strong>Email:</strong>
+          <a href="mailto:MOHAMED22HULL@GMAIL.COM">
+            MOHAMED22HULL@GMAIL.COM
+          </a>
+        </p>
+
+        <p><strong>Location:</strong> Sembehun Town, Nancy Tucker, Moyamba District, Sierra Leone</p>
+
+        <a href="https://wa.me/23279719731" target="_blank" rel="noopener" class="button">
+          Chat With Us on WhatsApp
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-brand">
+        <h2>MH <span>SOFT WORK</span></h2>
+        <p><strong>Technology Solutions and Digital Support.</strong></p>
+        <p>
+          Phone software assistance, device support, website development
+          and practical digital solutions for individuals and organisations.
+        </p>
+      </div>
+
+      <div class="footer-contact">
+        <h3>Get in Touch</h3>
+        <p>Phone: 079719731</p>
+        <p>WhatsApp: <a href="https://wa.me/23279719731" target="_blank" rel="noopener">+232 79 719 731</a></p>
+        <p>Email: <a href="mailto:MOHAMED22HULL@GMAIL.COM">MOHAMED22HULL@GMAIL.COM</a></p>
+        <p>Sembehun Town, Moyamba District, Sierra Leone</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 MH Soft Work. All rights reserved.</p>
+      <p class="footer-slogan">Protect • Recover • Connect</p>
+    </div>
+  </footer>
+
+</body>
+</html>
